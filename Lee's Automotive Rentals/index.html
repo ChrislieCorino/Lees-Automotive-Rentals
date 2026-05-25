@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Lee's Automotive Rentals | Luxury & Performance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo"><h1>LEE'S <span>AUTOMOTIVE</span> RENTALS</h1></div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#fleet">Our Fleet</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <h2>Drive Excellence. Live Prestige.</h2>
+    <p>Over 20 exclusive luxury & performance models • Instant booking • Digital receipts</p>
+</section>
+
+<div class="container" id="fleet">
+    <div class="section-title"><i class="fas fa-car-side"></i>  Choose Your Dream Machine</div>
+    <div class="car-grid" id="carGrid"></div>
+</div>
+
+<footer id="contact">
+    <p><i class="fas fa-phone-alt"></i> +27 64 655 2532 - LEE  |  <i class="fas fa-envelope"></i> leesautorentals@icloud.com</p>
+    <p>&copy; 2026 Lee's Automotive Rentals — Where passion meets asphalt.</p>
+</footer>
+
+<!------------------------------------------- Rental Modal (Booking Form) ----------------------------->
+<div id="rentModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h2 style="margin-bottom: 1rem;">Complete Rental</h2>
+        <form id="rentalForm">
+            <input type="hidden" id="selectedCarId" value="">
+            <div class="form-group">
+                <label>Car Model</label>
+                <input type="text" id="modalCarName" readonly style="background:#f0f2f5; font-weight:bold;">
+            </div>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="customerName" required placeholder="John Carter">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="customerEmail" required placeholder="bomba@example.com">
+            </div>
+            <div class="form-group">
+                <label>Rental Days</label>
+                <input type="number" id="rentalDays" min="1" value="2" required>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="paymentMethod">
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="PayPal">PayPal</option>
+                </select>
+            </div>
+            <button type="submit" class="pay-btn"><i class="fas fa-receipt"></i> Confirm & Pay</button>
+        </form>
+    </div>
+</div>
+
+<!------------------------------------- Receipt Modal ------------------------------------------->
+<div id="receiptModal" class="receipt-modal">
+    <div class="receipt-card">
+        <div class="receipt-header">
+            <h2>LEE'S AUTOMOTIVE</h2>
+            <p>Official Rental Receipt</p>
+        </div>
+        <div class="receipt-details" id="receiptContent">
+            <!--------------------------------- dynamic receipt ------------------------------------------->
+        </div>
+        <button class="print-btn" id="printReceiptBtn"><i class="fas fa-print"></i> Print / Save PDF</button>
+        <button class="print-btn" id="closeReceiptBtn" style="background:#6c757d; margin-top:0.5rem;">Close</button>
+    </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
